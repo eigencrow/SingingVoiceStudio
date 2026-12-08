@@ -36,6 +36,7 @@ param(
     [switch]$NoZip,
     [switch]$Strict,
     [string]$Msys = ""        # msys2's root, if it is not where scoop puts it
+    [string]$MSBuild = ""     # passed on to build_dectalk.ps1 for building DECtalk dict
 )
 
 $ErrorActionPreference = "Stop"
@@ -61,7 +62,9 @@ function Warn($text) {
 if (-not $SkipDectalk) {
     Say "building DECtalk's dictionary"
     try {
-        & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "build_dectalk.ps1") -DictionaryOnly
+        $dectalkArgs = @("-DictionaryOnly")
+        if ($MSBuild) { $dectalkArgs += @("-MSBuild", $MSBuild) }
+        & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "build_dectalk.ps1") @dectalkArgs
         if ($LASTEXITCODE -ne 0) { throw "build_dectalk.ps1 failed ($LASTEXITCODE)" }
     } catch {
         Warn "DECtalk's dictionary did not build, so the one in its sources is used: $_"
