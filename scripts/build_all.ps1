@@ -35,7 +35,7 @@ param(
     [switch]$Clean,           # rebuild the program from nothing
     [switch]$NoZip,
     [switch]$Strict,
-    [string]$Msys = ""        # msys2's root, if it is not where scoop puts it
+    [string]$Msys = "",        # msys2's root, if it is not where scoop puts it
     [string]$MSBuild = ""     # passed on to build_dectalk.ps1 for building DECtalk dict
 )
 
