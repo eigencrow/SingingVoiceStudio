@@ -44,6 +44,7 @@ if "%~2"=="" (
     exit /b 1
 )
 set "MSBUILD=%~2"
+if "%MSBUILD:~-1%"=="\" set "MSBUILD=%MSBUILD:~0,-1%"
 shift
 goto next
 
@@ -68,8 +69,6 @@ rem ---- End Arguments ---------------------------------------------------------
 
 :parsed
 if "%MSYS:~-1%"=="\" set "MSYS=%MSYS:~0,-1%"
-if defined MSBUILD if "%MSBUILD:~-1%"=="\" set "MSBUILD=%MSBUILD:~0,-1%"
-
 if not exist "%MSYS%\usr\bin\bash.exe" (
     echo MSYS2 not found in %MSYS%.
     exit /b 1
